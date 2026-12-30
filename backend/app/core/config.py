@@ -18,6 +18,11 @@ class Settings(BaseSettings):
     postgres_host: str ="localhost"
     postgres_port: int = 5432
 
+    secret_key: str
+    access_token_expire_minutes: int = 30 # 30 minit
+    refresh_token_expire_minutes: int = 7
+    
+
     @property
     def database_url(self) -> URL:
         database_url=URL.create(
